@@ -102,17 +102,46 @@ def run_all_models(data, label="", show_plots=True):
     print(data['wtn'].value_counts().head(20))
 
 
-    # -------------------- REGRESSION --------------------
-    model_reg = None
+    # -------------------- REGRESSION MODELS --------------------
+    models = {}
+
     if n >= MIN_ROWS_FOR_OLS:
+
+        # -------- Model A: Salary → WTN --------
         print("\n-------------------- MODEL A — Salary → WTN --------------------")
         X = sm.add_constant(data["salary"])
         y = data["wtn"]
-        model_reg = safe_ols(y, X)
-        if model_reg:
-            print(model_reg.summary())
+        models["A"] = safe_ols(y, X)
+        if models["A"]:
+            print(models["A"].summary())
+
+        # -------- Model B: National Rank → WTN --------
+        print("\n-------------------- MODEL B — National Rank → WTN --------------------")
+        X = sm.add_constant(data["national_rank"])
+        y = data["wtn"]
+        models["B"] = safe_ols(y, X)
+        if models["B"]:
+            print(models["B"].summary())
+
+        # -------- Model C: Ranking Points → WTN --------
+        print("\n-------------------- MODEL C — Ranking Points → WTN --------------------")
+        X = sm.add_constant(data["points"])
+        y = data["wtn"]
+        models["C"] = safe_ols(y, X)
+        if models["C"]:
+            print(models["C"].summary())
+
+        # -------- Model D: Salary → Ranking Points --------
+        print("\n-------------------- MODEL D — Salary → Ranking Points --------------------")
+        X = sm.add_constant(data["salary"])
+        y = data["points"]
+        models["D"] = safe_ols(y, X)
+        if models["D"]:
+            print(models["D"].summary())
+
     else:
         print(f"Group too small for regressions (n={n}).")
+
 
     # -------------------- CORRELATIONS --------------------
     print("\n-------------------- CORRELATIONS (Pearson & Spearman) --------------------")
